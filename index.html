@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BookEasy Local Services</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #f4f6f8;
+    }
+
+    header {
+      background-color: #2c3e50;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+
+    nav {
+      background: #34495e;
+      padding: 10px;
+      text-align: center;
+    }
+
+    nav a {
+      color: white;
+      margin: 0 10px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    section {
+      padding: 20px;
+    }
+
+    .services-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      justify-content: center;
+    }
+
+    .service {
+      background: white;
+      padding: 15px;
+      width: 300px;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    img {
+      width: 100%;
+      border-radius: 10px;
+    }
+
+    form {
+      max-width: 400px;
+      margin: auto;
+      background: white;
+      padding: 15px;
+      border-radius: 10px;
+    }
+
+    form input, form select, form textarea {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      background: #27ae60;
+      color: white;
+      padding: 10px;
+      border: none;
+      cursor: pointer;
+      border-radius: 5px;
+      width: 100%;
+    }
+
+    button:hover {
+      background: #219150;
+    }
+
+    footer {
+      background: #2c3e50;
+      color: white;
+      text-align: center;
+      padding: 10px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>BookEasy Local Services</h1>
+  <p>Book trusted services near you</p>
+</header>
+
+<nav>
+  <a href="#home">Home</a>
+  <a href="#services">Services</a>
+  <a href="#booking">Book Now</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<section id="home">
+  <h2>Welcome!</h2>
+  <p>We offer simple and affordable home services in your area.</p>
+</section>
+
+<section id="services">
+  <h2>Our Services</h2>
+
+  <div class="services-container">
+
+    <div class="service">
+      <h3>Haircut - ₱100</h3>
+      <!-- UPDATED CLEAR MAN GETTING HAIRCUT -->
+      <img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=1200&q=80" alt="Man getting haircut">
+      <p>Professional barber cutting a man’s hair.</p>
+    </div>
+
+    <div class="service">
+      <h3>Manicure/Pedicure - ₱150</h3>
+      <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=1200&q=80" alt="Nail Care">
+      <p>Clean and relaxing nail care service.</p>
+    </div>
+
+  </div>
+</section>
+
+<section id="booking">
+  <h2>Book Now</h2>
+
+  <form id="bookingForm">
+    <input type="text" id="name" placeholder="Your Name" required>
+    <input type="text" id="contact" placeholder="Contact Number" required>
+
+    <select id="service" required>
+      <option value="">Select Service</option>
+      <option>Haircut</option>
+      <option>Manicure/Pedicure</option>
+    </select>
+
+    <input type="date" id="date" required>
+    <input type="time" id="time" required>
+
+    <textarea id="address" placeholder="Your Address" required></textarea>
+
+    <button type="submit">Submit Booking</button>
+  </form>
+</section>
+
+<section id="contact">
+  <h2>Contact Us</h2>
+  <p>Phone: 09066731824</p>
+  <p>Facebook: fb.com/ BookEasy Local Services</p>
+</section>
+
+<footer>
+  <p>© 2026 BookEasy Local Services</p>
+</footer>
+
+<script>
+  document.getElementById("bookingForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    let name = document.getElementById("name").value;
+    let service = document.getElementById("service").value;
+    let date = document.getElementById("date").value;
+    let time = document.getElementById("time").value;
+
+    alert("Booking Confirmed!\n\nName: " + name +
+          "\nService: " + service +
+          "\nDate: " + date +
+          "\nTime: " + time);
+
+    this.reset();
+  });
+</script>
+
+</body>
+</html>
